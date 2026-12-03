@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazılımcı Kedi | Profesyonel Web Tasarım & Yazılım Hizmetleri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome İkonları -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        darkBg: '#07090E',
+                        cardBg: 'rgba(17, 22, 37, 0.7)',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#07090E] text-slate-100 font-sans antialiased selection:bg-purple-500/30 selection:text-purple-200 overflow-x-hidden relative">
+
+    <!-- Arka Plan Neon Işık Efektleri -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem] bg-cyan-500/15 rounded-full blur-[130px] animate-pulse-slow"></div>
+        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-pink-600/15 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <!-- İnce Grid Deseni -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:36px_36px]"></div>
+    </div>
+
+    <!-- Üst Navigasyon (Navbar) -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#07090E]/80 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo (Yazılımcı Kedi Özel SVG) -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-purple-600 via-pink-500 to-cyan-400 p-[2px] shadow-lg shadow-purple-500/20 group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-[#0B0F19] rounded-[14px] flex items-center justify-center">
+                        <!-- Kedi & Kod İkonu -->
+                        <svg class="w-6 h-6 text-cyan-400 group-hover:text-pink-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
+                            <path d="M8 14v.5"/>
+                            <path d="M16 14v.5"/>
+                            <path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-cyan-300 bg-clip-text text-transparent">
+                        Yazılımcı Kedi
+                    </span>
+                    <span class="block text-[11px] font-mono text-purple-400 tracking-wider uppercase">Web & Yazılım Stüdyosu</span>
+                </div>
+            </a>
+
+            <!-- Masaüstü Menü -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#hizmetler" class="hover:text-cyan-400 transition-colors">Hizmetler</a>
+                <a href="#iletisim-kanallari" class="hover:text-pink-400 transition-colors">İletişim & Topluluk</a>
+                <a href="#teklif-olustur" class="hover:text-purple-400 transition-colors">Hızlı Teklif Aracı</a>
+            </nav>
+
+            <!-- Hızlı Aksiyon Butonu -->
+            <div class="flex items-center gap-3">
+                <a href="#iletisim-kanallari" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-purple-500/25 transition-all active:scale-95 flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-yellow-300"></i>
+                    <span>Hemen Ulaş</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- 1. HERO BÖLÜMÜ -->
+        <section class="pt-14 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Sol Metin Alanı -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-xs sm:text-sm font-medium text-cyan-300">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span>Yeni Siparişlere Açık • Hızlı & Güvenilir Teslimat</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12]">
+                        Hayalindeki Web Sitesini
+                        <span class="block mt-1 bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">
+                            Gerçeğe Dönüştürelim
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Merhaba, ben <strong class="text-white font-semibold">Yazılımcı Kedi</strong>! Kurumsal web sitelerinden kişisel portfolyolara, oyun topluluğu sayfalarından özel web uygulamalarına kadar <span class="text-cyan-300 font-medium">her türden web sitesini</span> sıfırdan, mobil uyumlu ve yüksek performanslı şekilde tasarlayıp kodluyorum.
+                    </p>
+
+                    <!-- Ana CTA Butonları -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#iletisim-kanallari" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 hover:brightness-110 text-white font-bold text-base shadow-xl shadow-pink-500/25 transition-all flex items-center justify-center gap-3 active:scale-95">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Sipariş Ver / İletişime Geç</span>
+                        </a>
+                        <a href="#teklif-olustur" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-base backdrop-blur-md transition-all flex items-center justify-center gap-2.5 active:scale-95">
+                            <i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i>
+                            <span>Teklif Mesajı Oluştur</span>
+                        </a>
+                    </div>
+
+                    <!-- Güven Rozetleri -->
+                    <div class="pt-4 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 border-t border-white/10">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-white">%100</div>
+                            <div class="text-xs text-slate-400">Mobil Uyumlu</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-cyan-400">7/24</div>
+                            <div class="text-xs text-slate-400">Aktif İletişim</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-pink-400">Özel</div>
+                            <div class="text-xs text-slate-400">Modern Tasarım</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Görsel / Kod Editörü Kartı -->
+                <div class="lg:col-span-5">
+                    <div class="relative animate-float">
+                        <!-- Neon Arka Parlama -->
+                        <div class="absolute -inset-1 bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 rounded-3xl blur-lg opacity-40"></div>
+                        
+                        <div class="relative rounded-3xl bg-[#0D121F]/90 border border-white/15 backdrop-blur-xl p-6 shadow-2xl">
+                            <!-- Pencere Üst Çubuğu -->
+                            <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="text-xs font-mono text-slate-400">yazilimci_kedi.js</span>
+                            </div>
+
+                            <!-- Kod Önizlemesi -->
+                            <pre class="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-300"><code><span class="text-purple-400">const</span> <span class="text-cyan-300">yazilimciKedi</span> = {
+  <span class="text-slate-400">uzmanlik:</span> <span class="text-emerald-400">"Her Türden Web Sitesi"</span>,
+  <span class="text-slate-400">hizmetler:</span> [
+    <span class="text-amber-300">"Kurumsal & Marka Siteleri"</span>,
+    <span class="text-amber-300">"Kişisel & Portfolyo"</span>,
+    <span class="text-amber-300">"Oyun & Topluluk Siteleri"</span>,
+    <span class="text-amber-300">"Özel Web Uygulamaları"</span>
+  ],
+  <span class="text-slate-400">kalite:</span> <span class="text-pink-400">"Premium UI/UX + Hız"</span>,
+  <span class="text-purple-400">siparisVer</span>: () => <span class="text-cyan-300">"Instagram & Micup"</span>
+};</code></pre>
+
+                            <!-- Alt Durum Çubuğu -->
+                            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                                <span class="flex items-center gap-2 text-emerald-400 font-medium">
+                                    <i class="fa-solid fa-circle-check"></i> Sistem Hazır
+                                </span>
+                                <span class="font-mono text-slate-400">v2.026 • TR</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. İLETİŞİM VE SOSYAL MEDYA KANALLARI (ÖNE ÇIKAN BÖLÜM) -->
+        <section id="iletisim-kanallari" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-semibold tracking-wider uppercase">
+                    Doğrudan İletişim Kanalları
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    Bana Nereden Ulaşabilirsin?
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Aşağıdaki resmi hesaplarıma tek tıkla giderek aklındaki projeyi anlatabilir, fiyat bilgisi alabilir ve hemen sipariş oluşturabilirsin.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- INSTAGRAM KARTI -->
+                <a href="https://www.instagram.com/yazilimci.kedi15/?hl=tr" target="_blank" rel="noopener noreferrer"
+                   class="group relative rounded-3xl p-[2px] bg-gradient-to-br from-amber-400 via-pink-500 to-purple-600 shadow-2xl shadow-pink-600/20 hover:shadow-pink-500/40 transition-all duration-300 hover:-translate-y-1.5 block">
+                    <div class="h-full rounded-[22px] bg-[#0C0F1A]/95 backdrop-blur-xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                        <!-- Arka Plan İkon Süsü -->
+                        <i class="fa-brands fa-instagram absolute -right-6 -bottom-6 text-9xl text-pink-500/10 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500"></i>
+                        
+                        <div>
+                            <div class="flex items-center justify-between gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-3xl shadow-lg shadow-pink-500/30 group-hover:scale-105 transition-transform">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </div>
+                                <span class="px-3.5 py-1.5 rounded-full bg-pink-500/15 border border-pink-500/30 text-pink-300 text-xs font-bold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Instagram DM
+                                </span>
+                            </div>
+
+                            <h3 class="text-2xl font-extrabold text-white mb-1 group-hover:text-pink-300 transition-colors">
+                                Instagram Hesabım
+                            </h3>
+                            <p class="font-mono text-sm text-pink-400 font-semibold mb-4">
+                                @yazilimci.kedi15
+                            </p>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                                Yaptığım güncel projeleri görmek, hikayelerdeki duyuruları takip etmek ve <strong class="text-white">DM üzerinden hızlıca fiyat teklifi</strong> almak için Instagram profilime ulaşabilirsin.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-sm font-bold text-white group-hover:text-pink-300 transition-colors">
+                                Instagram'da Mesaj Gönder
+                            </span>
+                            <span class="w-10 h-10 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- MICUP SUNUCU KARTI -->
+                <a href="https://micup.gg/invite/7b4O0CkS" target="_blank" rel="noopener noreferrer"
+                   class="group relative rounded-3xl p-[2px] bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 shadow-2xl shadow-cyan-500/20 hover:shadow-cyan-400/40 transition-all duration-300 hover:-translate-y-1.5 block">
+                    <div class="h-full rounded-[22px] bg-[#0C0F1A]/95 backdrop-blur-xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                        <!-- Arka Plan İkon Süsü -->
+                        <i class="fa-solid fa-headset absolute -right-6 -bottom-6 text-9xl text-cyan-500/10 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-500"></i>
+                        
+                        <div>
+                            <div class="flex items-center justify-between gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white text-3xl shadow-lg shadow-cyan-500/30 group-hover:scale-105 transition-transform">
+                                    <!-- Micup Özel Ses/Topluluk İkonu -->
+                                    <i class="fa-solid fa-microphone-lines"></i>
+                                </div>
+                                <span class="px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-users"></i> Resmi Sunucu
+                                </span>
+                            </div>
+
+                            <h3 class="text-2xl font-extrabold text-white mb-1 group-hover:text-cyan-300 transition-colors">
+                                Micup Topluluk & Destek
+                            </h3>
+                            <p class="font-mono text-sm text-cyan-400 font-semibold mb-4">
+                                micup.gg/invite/7b4O0CkS
+                            </p>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                                Micup sunucuma katılarak <strong class="text-white">sesli veya yazılı olarak birebir görüşebilir</strong>, projenin detaylarını anlık konuşup hızlı sipariş ve teknik destek alabilirsin.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
+                                Micup Sunucusuna Katıl
+                            </span>
+                            <span class="w-10 h-10 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 3. HİZMETLER BÖLÜMÜ -->
+        <section id="hizmetler" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-semibold tracking-wider uppercase">
+                    Neler Yapıyorum?
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    Her İhtiyaca Uygun Web Çözümleri
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    İster küçük bir tanıtım sayfası, ister kapsamlı bir web uygulaması olsun; modern teknolojilerle projeni anahtar teslim hazırlıyorum.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Kart 1: Kurumsal Web Siteleri -->
+                <div class="rounded-3xl bg-white/[0.03] border border-white/10 hover:border-cyan-400/50 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Kurumsal Web Siteleri</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                            İşletmeni, markanı veya ajansını en profesyonel şekilde tanıtan, güven veren ve SEO uyumlu modern kurumsal siteler.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Kurumsal Web Sitesi')" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-400/40 text-xs font-semibold text-cyan-300 transition-all flex items-center justify-center gap-2">
+                        <span>Fiyat Teklifi Al</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Kart 2: Kişisel & Portfolyo -->
+                <div class="rounded-3xl bg-white/[0.03] border border-white/10 hover:border-pink-400/50 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-pink-500/15 border border-pink-500/30 text-pink-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-user-astronaut"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Kişisel & Portfolyo</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                            Yayıncılar, içerik üreticileri, freelancerlar ve sanatçılar için tüm linklerini ve projelerini sergileyebileceği özel siteler.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Kişisel / Portfolyo Sitesi')" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-pink-500/20 border border-white/10 hover:border-pink-400/40 text-xs font-semibold text-pink-300 transition-all flex items-center justify-center gap-2">
+                        <span>Fiyat Teklifi Al</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Kart 3: Özel Web Uygulamaları -->
+                <div class="rounded-3xl bg-white/[0.03] border border-white/10 hover:border-emerald-400/50 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Özel Web Projeleri</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                            Oyun sunucusu tanıtım siteleri, topluluk panelleri, rezervasyon sistemleri veya aklındaki tamamen özgün yazılım fikirleri.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Özel Web Projesi')" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 text-xs font-semibold text-emerald-300 transition-all flex items-center justify-center gap-2">
+                        <span>Fiyat Teklifi Al</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HIZLI SİPARİŞ / TEKLİF MESAJI OLUŞTURUCU -->
+        <section id="teklif-olustur" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="rounded-3xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/15 backdrop-blur-xl p-6 sm:p-10 shadow-2xl">
+                <div class="max-w-2xl mb-8">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-3">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Akıllı Sipariş Yardımcısı
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                        Hızlı Teklif & Sipariş Mesajı Hazırla
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base">
+                        Ne yazacağını düşünmene gerek yok! Aşağıdaki seçenekleri doldur, mesajını tek tıkla kopyala ve <strong class="text-pink-400">Instagram</strong> veya <strong class="text-cyan-400">Micup</strong> üzerinden bana gönder.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Form Alanı -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <!-- Site Türü -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                                1. İstediğin Web Sitesi Türü
+                            </label>
+                            <select id="siteType" onchange="updatePreviewMessage()" class="w-full rounded-2xl bg-[#0B0F1A] border border-white/15 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-white px-4 py-3.5 text-sm outline-none transition-all">
+                                <option value="Kurumsal Web Sitesi">Kurumsal Web Sitesi</option>
+                                <option value="Kişisel / Portfolyo Sitesi">Kişisel / Portfolyo Sitesi</option>
+                                <option value="Oyun / Topluluk Tanıtım Sitesi">Oyun / Topluluk Tanıtım Sitesi</option>
+                                <option value="Özel Web Projesi">Özel Web Projesi</option>
+                            </select>
+                        </div>
+
+                        <!-- Bütçe Aralığı -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                                2. Tahmini Bütçe Aralığın
+                            </label>
+                            <select id="budgetRange" onchange="updatePreviewMessage()" class="w-full rounded-2xl bg-[#0B0F1A] border border-white/15 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 text-white px-4 py-3.5 text-sm outline-none transition-all">
+                                <option value="Ekonomik / Başlangıç Paketi">Ekonomik / Başlangıç Paketi</option>
+                                <option value="Orta Segment (Profesyonel Tasarım)">Orta Segment (Profesyonel Tasarım)</option>
+                                <option value="Kapsamlı / Özel Yazılım">Kapsamlı / Özel Yazılım</option>
+                                <option value="Henüz karar vermedim, fiyat teklifi almak istiyorum">Henüz karar vermedim, teklif almak istiyorum</option>
+                            </select>
+                        </div>
+
+                        <!-- Proje Detayları -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                                3. Proje Detayları & İsteklerin
+                            </label>
+                            <textarea id="projectDetails" oninput="updatePreviewMessage()" rows="3" placeholder="Örn: Koyu temalı, projelerimi sergileyebileceğim ve iletişim formu olan modern bir site istiyorum..." class="w-full rounded-2xl bg-[#0B0F1A] border border-white/15 focus:border-pink-500 focus:ring-2 focus:ring-pink-500/20 text-white px-4 py-3 text-sm outline-none transition-all placeholder:text-slate-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Canlı Mesaj Önizleme ve Kopyalama Alanı -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="rounded-2xl bg-[#07090E]/90 border border-white/15 p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-mono text-cyan-400 font-semibold">Hazırlanan Mesaj Önizlemesi</span>
+                                <i class="fa-solid fa-message text-slate-500 text-xs"></i>
+                            </div>
+                            <textarea id="generatedMessage" readonly rows="7" class="w-full bg-transparent text-slate-200 text-xs sm:text-sm font-mono leading-relaxed resize-none outline-none"></textarea>
+                        </div>
+
+                        <!-- Kopyala Butonu -->
+                        <button onclick="copyOrderMessage()" id="copyBtn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-600 hover:brightness-110 text-white font-bold text-sm sm:text-base shadow-lg shadow-purple-500/25 transition-all flex items-center justify-center gap-2.5 active:scale-95">
+                            <i class="fa-regular fa-copy text-lg"></i>
+                            <span>Mesajı Hazırla & Kopyala</span>
+                        </button>
+
+                        <!-- Hızlı Yönlendirme Linkleri -->
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <a href="https://www.instagram.com/yazilimci.kedi15/?hl=tr" target="_blank" rel="noopener noreferrer" class="py-3 px-3 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/30 text-pink-300 text-xs font-bold text-center transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-instagram text-sm"></i>
+                                <span>Instagram'a Git</span>
+                            </a>
+                            <a href="https://micup.gg/invite/7b4O0CkS" target="_blank" rel="noopener noreferrer" class="py-3 px-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-xs font-bold text-center transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-microphone-lines text-sm"></i>
+                                <span>Micup'a Git</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="relative z-10 border-t border-white/10 bg-[#05070B] py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-cyan-400">
+                    <i class="fa-solid fa-cat"></i>
+                </div>
+                <div>
+                    <div class="font-bold text-white text-sm">Yazılımcı Kedi</div>
+                    <div class="text-xs text-slate-500">Modern Web Tasarım & Özel Yazılım Çözümleri</div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="https://www.instagram.com/yazilimci.kedi15/?hl=tr" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-pink-500/20 text-slate-300 hover:text-pink-300 text-xs font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-instagram"></i> @yazilimci.kedi15
+                </a>
+                <a href="https://micup.gg/invite/7b4O0CkS" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 text-xs font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-headset"></i> Micup Sunucusu
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-6 pt-6 border-t border-white/5 text-center text-xs text-slate-500">
+            © 2026 Yazılımcı Kedi. Tüm Hakları Saklıdır.
+        </div>
+    </footer>
+
+    <!-- Özel Bildirim Kutusu (Toast Notification - alert() yerine) -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm w-[calc(100%-3rem)]">
+        <div class="rounded-2xl bg-[#111827] border border-emerald-500/40 shadow-2xl shadow-emerald-500/20 p-4 flex items-start gap-3.5 backdrop-blur-xl">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold text-white">Sipariş Mesajı Kopyalandı!</h4>
+                <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+                    Şimdi Instagram DM veya Micup üzerinden yapıştırıp bana gönderebilirsin.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Etkileşimleri -->
+    <script>
+        // Sayfa yüklendiğinde varsayılan mesajı oluştur
+        document.addEventListener('DOMContentLoaded', () => {
+            updatePreviewMessage();
+        });
+
+        // Form değiştikçe canlı mesaj önizlemesini güncelle
+        function updatePreviewMessage() {
+            const siteType = document.getElementById('siteType').value;
+            const budget = document.getElementById('budgetRange').value;
+            const details = document.getElementById('projectDetails').value.trim();
+
+            const detailText = details.length > 0 
+                ? details 
+                : "Detayları görüşmede konuşmak istiyorum.";
+
+            const template = `Merhaba Yazılımcı Kedi! 👋\nYeni bir web sitesi yaptırmak istiyorum.\n\n📌 Site Türü: ${siteType}\n💰 Bütçe Durumu: ${budget}\n📝 Proje Detayı: ${detailText}\n\nMüsait olduğunda görüşebilir miyiz?`;
+
+            document.getElementById('generatedMessage').value = template;
+        }
+
+        // Hizmet kartlarındaki "Fiyat Teklifi Al" butonuna basıldığında formu seç ve kaydır
+        function selectServiceAndScroll(serviceName) {
+            const selectEl = document.getElementById('siteType');
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (selectEl.options[i].value === serviceName) {
+                    selectEl.selectedIndex = i;
+                    break;
+                }
+            }
+            updatePreviewMessage();
+            document.getElementById('teklif-olustur').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Mesajı panoya kopyala ve şık bildirim göster
+        function copyOrderMessage() {
+            const textarea = document.getElementById('generatedMessage');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                console.error('Kopyalama başarısız:', err);
+            }
+            window.getSelection().removeAllRanges();
+        }
+
+        let toastTimeout;
+        function showToast() {
+            const toast = document.getElementById('toastNotification');
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
