@@ -2,7 +2,7 @@
 <html lang="tr" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Yazılımcı Kedi | Profesyonel Web Tasarım & Yazılım Hizmetleri</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -40,6 +40,12 @@
             }
         }
     </script>
+    <style>
+        html, body {
+            touch-action: pan-x pan-y;
+            -webkit-text-size-adjust: 100%;
+        }
+    </style>
 </head>
 <body class="bg-[#07090E] text-slate-100 font-sans antialiased selection:bg-purple-500/30 selection:text-purple-200 overflow-x-hidden relative">
 
@@ -488,6 +494,21 @@
         document.addEventListener('DOMContentLoaded', () => {
             updatePreviewMessage();
         });
+
+        // Mobil cihazlarda iki parmakla yakınlaştırmayı (pinch-to-zoom) engelle
+        document.addEventListener('gesturestart', function (e) {
+            e.preventDefault();
+        }, { passive: false });
+
+        document.addEventListener('gesturechange', function (e) {
+            e.preventDefault();
+        }, { passive: false });
+
+        document.addEventListener('touchmove', function (e) {
+            if (e.touches && e.touches.length > 1) {
+                e.preventDefault();
+            }
+        }, { passive: false });
 
         // Form değiştikçe canlı mesaj önizlemesini güncelle
         function updatePreviewMessage() {
